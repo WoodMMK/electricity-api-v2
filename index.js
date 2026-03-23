@@ -42,7 +42,7 @@ app.get('/api/usage/history/:province', (req, res) => {
     const { province } = req.params; 
     const data = loadData('electricity_usages_en.json'); 
     const result = data.filter(d => d.province_name.toLowerCase() === province.toLowerCase()); 
-    res.json(result); 
+    res.json(result || { message: "Data not found" }); 
 }); 
  
 // 6. API: User history for a specific province 
@@ -51,7 +51,7 @@ app.get('/api/users/history/:province', (req, res) => {
     const { province } = req.params; 
     const data = loadData('electricity_users_en.json'); 
     const result = data.filter(d => d.province_name.toLowerCase() === province.toLowerCase()); 
-    res.json(result); 
+    res.json(result || { message: "Data not found" }); 
 }); 
  
 // 3. API: Usage by province and year 
@@ -70,6 +70,7 @@ app.get('/api/users/:province/:year', (req, res) => {
     res.json(result || { message: "Data not found" }); 
 }); 
  
-
- 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`)); 
+if (process.env.NODE_ENV !== 'test') {
+ app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+module.exports = app; // Export for testing
